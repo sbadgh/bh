@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مبادرة حكاية بصوتي 🎙️📚 | نجوم تضيء عالم القراءة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* إعدادات الخط والخلفية الزرقاء الملكية والسماوية */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0f2fe 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* شريط الأخبار الحية المتحرك */
+        @keyframes marqueeScroll {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        .animate-live-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marqueeScroll 28s linear infinite;
+        }
+        .animate-live-ticker:hover {
+            animation-play-state: paused;
+        }
+
+        /* الرموز المتطايرة عند التفاعل */
+        @keyframes floatUpEmoji {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.8) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-90px) scale(1.35) rotate(12deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) scale(1.1) rotate(-12deg);
+            }
+        }
+        .floating-emoji {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 2.2rem;
+            animation: floatUpEmoji 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* قصاصات الاحتفال */
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            width: 10px;
+            height: 16px;
+            z-index: 9998;
+            pointer-events: none;
+            animation: confettiFall 3s linear forwards;
+        }
+
+        /* تظليل جمل القراءة التفاعلية (قارئ كاريوكي باللمس) */
+        .karaoke-sentence {
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border-radius: 0.75rem;
+            padding: 0.35rem 0.6rem;
+            display: inline-block;
+            margin: 0.15rem 0;
+        }
+        .karaoke-sentence:hover {
+            background-color: #e0f2fe;
+        }
+        .karaoke-sentence.active-line {
+            background: linear-gradient(90deg, #fef08a, #fde047);
+            color: #1e3a8a;
+            box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
+            transform: scale(1.02);
+        }
+
+        /* إعدادات الطباعة للشهادة */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-print-area, #certificate-print-area * {
+                visibility: visible;
+            }
+            #certificate-print-area {
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                background: white !important;
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                z-index: 99999;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col text-slate-800 selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- ==================== الترويسة الملكية الزرقاء ==================== -->
+    <header class="bg-gradient-to-l from-blue-900 via-blue-700 to-sky-600 text-white shadow-2xl border-b-4 border-amber-400 relative overflow-hidden">
+        <!-- عناصر زخرفية زرقاء ناعمة -->
+        <div class="absolute -top-16 -left-16 w-56 h-56 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 right-10 w-64 h-64 bg-sky-300/15 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <!-- العنوان والشعارات بالترتيب المطلوب -->
+                <div class="text-center md:text-right space-y-2">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight drop-shadow-md">
+                        مبادرة حكاية بصوتي 🎙️📚
+                    </h1>
+                    <div class="pt-0.5">
+                        <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2 bg-blue-950/55 backdrop-blur-md border border-amber-300/50 text-white px-4 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold shadow-md">
+                            <span class="text-amber-300">👩‍🏫</span>
+                            <span>إعداد المعلمة: <span id="header-teacher-name" class="text-amber-200 font-black">بدرية حكمي</span></span>
+                            <span class="text-sky-300/70">|</span>
+                            <span>🏫 <span id="header-school-name" class="text-sky-100">مدرسة الإبداع للطفولة المبكرة</span></span>
+                        </div>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-300 text-blue-950 px-4 py-1 rounded-full text-sm sm:text-base font-black shadow-lg">
+                        <span>🌟 نجوم تضيء عالم القراءة</span>
+                    </div>
+                    <p class="text-sky-100 text-base sm:text-lg font-extrabold tracking-wide pt-0.5">
+                        أقرأ بطلاقة.. وأحكي بثقة.. وأترك أثرا
+                    </p>
+                </div>
+
+                <!-- أزرار التبديل السريع بين الطلاب ولوحة المعلمة -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button id="nav-students-btn" onclick="switchMainView('students')" class="px-5 py-2.5 rounded-2xl font-black text-sm bg-white text-blue-800 shadow-lg hover:bg-sky-50 transition flex items-center gap-2">
+                        <span>👦</span>
+                        <span>واجهة الطلاب (89)</span>
+                    </button>
+                    <button id="nav-teacher-btn" onclick="switchMainView('teacher')" class="px-5 py-2.5 rounded-2xl font-black text-sm bg-blue-950/70 hover:bg-blue-950 text-amber-300 border border-amber-300/40 shadow-lg transition flex items-center gap-2">
+                        <span>👩‍🏫</span>
+                        <span>لوحة المعلمة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط الإنجازات الحية -->
+        <div class="bg-blue-950/80 border-t border-sky-400/30 py-2 px-4 overflow-hidden">
+            <div class="max-w-7xl mx-auto flex items-center gap-3">
+                <span class="bg-amber-400 text-blue-950 text-xs font-black px-2.5 py-0.5 rounded-lg shrink-0 flex items-center gap-1 shadow">
+                    <span class="w-2 h-2 bg-red-600 rounded-full animate-ping"></span>
+                    <span>مباشر</span>
+                </span>
+                <div class="overflow-hidden w-full">
+                    <div id="live-achievements-ticker" class="animate-live-ticker text-xs sm:text-sm font-bold text-sky-100">
+                        🎉 أهلاً بكم في مبادرة حكاية بصوتي! بانتظار إبداعات أبطال الصف الثالث الابتدائي الـ 89...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8">
+
+        <!-- ==================== شريط القصة الإلزامية المتجددة كل 3 أيام ==================== -->
+        <div id="mandatory-story-banner" class="mb-6 bg-gradient-to-l from-blue-800 via-sky-700 to-indigo-800 text-white rounded-3xl p-5 sm:p-6 shadow-xl border-4 border-sky-300 relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
+                <div class="space-y-1.5 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-3.5 py-1 rounded-full text-xs sm:text-sm font-black shadow">
+                        <span>📌 القصة الإلزامية الحالية (المرحلة <span id="banner-story-stage">1</span>)</span>
+                    </div>
+                    <h2 id="banner-story-title" class="text-2xl sm:text-3xl font-black tracking-tight mt-1">
+                        الأرنب الذكي والسلحفاة المثابرة 🐢🐇
+                    </h2>
+                    <p class="text-sky-100 text-xs sm:text-sm font-bold">
+                        مطلوب من جميع أبطال الصف (89 طالباً) قراءة هذه القصة وتسجيلها بصوتهم الجميل قبل انتهاء المهلة!
+                    </p>
+                </div>
+
+                <!-- العد التنازلي الحي لفتح القصة الجديدة -->
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl p-3.5 sm:p-4 text-center shrink-0 min-w-[260px]">
+                    <div class="text-xs font-extrabold text-amber-300 mb-1">⏳ تفتح القصة الإلزامية الجديدة بعد:</div>
+                    <div id="countdown-timer-display" class="text-lg sm:text-xl font-black font-mono tracking-wider text-white">
+                        02 يوم : 23 ساعة : 59 د : 59 ث
+                    </div>
+                    <button onclick="openMandatoryPreviewModal()" class="mt-2.5 w-full py-2 px-3 bg-white text-blue-800 hover:bg-amber-300 hover:text-blue-950 font-black rounded-xl text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5">
+                        <span>📖</span>
+                        <span>اقرأ القصة الإلزامية الآن (قارئ تفاعلي)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== القسم الأول: واجهة الطلاب وأولياء الأمور ==================== -->
+        <section id="view-students" class="space-y-6">
+
+            <!-- لوحة الشرف والتنافس الإيجابي التفاعلي -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl shadow-lg border-2 border-sky-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-sky-100 to-blue-50 px-5 py-3.5 flex items-center justify-between border-b border-sky-200">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏆</span>
+                        <h3 class="font-black text-blue-950 text-base sm:text-lg">لوحة الشرف وإنجاز أبطال الصف الثالث</h3>
+                    </div>
+                    <button onclick="toggleLeaderboardPanel()" id="toggle-leaderboard-btn" class="text-xs font-extrabold bg-white text-blue-700 border border-sky-300 px-3 py-1.5 rounded-xl hover:bg-blue-50 transition">
+                        طي / إظهار 🔽
+                    </button>
+                </div>
+
+                <div id="leaderboard-panel-body" class="p-5 space-y-5">
+                    <!-- شريط تقدم إنجاز الصف الإجمالي -->
+                    <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-4 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-black">
+                            <span class="text-blue-900">🚀 مؤشر إنجاز الصف في تسجيل الحكايات:</span>
+                            <span id="class-progress-text" class="text-blue-700 bg-white px-3 py-1 rounded-full border border-sky-200">0 من 89 بطلاً (0%)</span>
+                        </div>
+                        <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden p-0.5 shadow-inner relative">
+                            <div id="class-progress-bar" class="h-full bg-gradient-to-l from-emerald-500 via-sky-500 to-blue-600 rounded-full transition-all duration-700 flex items-center justify-end pr-2 text-[10px] font-black text-white" style="width: 2%">
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[11px] font-bold text-slate-500 px-1">
+                            <span>البداية 🌱</span>
+                            <span>25% انطلاقة</span>
+                            <span>50% نصف الطريق ⭐</span>
+                            <span>75% تألق 🔥</span>
+                            <span>100% أبطال القراءة 🏆</span>
+                        </div>
+                    </div>
+
+                    <!-- منصة تتويج فرسان الحكاية -->
+                    <div>
+                        <div class="text-xs font-extrabold text-slate-600 mb-3 flex items-center gap-1.5">
+                            <span>👑</span>
+                            <span>فرسان الحكاية الأكثر تفاعلاً وأوسمة:</span>
+                        </div>
+                        <div id="top-knights-podium" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- يتم تعبئتها ديناميكياً -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط الإحصائيات السريعة -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-sky-200 flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl shrink-0">👦</div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">إجمالي الأبطال</div>
+                        <div class="text-2xl font-black text-blue-900">89</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-200 flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl shrink-0">🎙️</div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">حكايات مسجلة</div>
+                        <div id="stat-recorded" class="text-2xl font-black text-emerald-700">0</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-amber-200 flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0">👏</div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">مجموع التشجيعات</div>
+                        <div id="stat-cheers" class="text-2xl font-black text-amber-600">0</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-indigo-200 flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0">🏅</div>
+                    <div>
+                        <div class="text-xs font-bold text-slate-500">أوسمة ممنوحة</div>
+                        <div id="stat-badges" class="text-2xl font-black text-indigo-700">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أدوات البحث والتصفية والتنقل السريع (1-30، 31-60، 61-89) -->
+            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-md border-2 border-sky-200 space-y-4">
+                <div class="flex flex-col md:flex-row gap-3">
+                    <!-- حقل البحث -->
+                    <div class="relative flex-grow">
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">🔍</span>
+                        <input type="text" id="student-search-input" oninput="renderStudentsGrid()" placeholder="ابحث باسم الطالب أو رقمه (مثلاً: أسامة أو 15)..." 
+                            class="w-full pr-11 pl-4 py-3 bg-sky-50/60 border-2 border-sky-200 rounded-2xl font-bold text-slate-800 focus:outline-none focus:border-blue-600 transition text-sm sm:text-base">
+                    </div>
+
+                    <!-- أزرار التصفية حسب الحالة -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setFilter('all')" id="filter-all" class="px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-blue-600 text-white shadow transition">
+                            الكل (89)
+                        </button>
+                        <button onclick="setFilter('recorded')" id="filter-recorded" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition">
+                            🎙️ سجلوا حكاياتهم
+                        </button>
+                        <button onclick="setFilter('pending')" id="filter-pending" class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition">
+                            ⏳ بانتظار التسجيل
+                        </button>
+                    </div>
+                </div>
+
+                <!-- أزرار القفز السريع بين المجموعات -->
+                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-sky-100">
+                    <span class="text-xs font-extrabold text-slate-500 ml-1">🔢 اختر مجموعتك الرقمية:</span>
+                    <button onclick="setRange('all')" id="range-all" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-blue-800 text-white shadow-sm transition">
+                        جميع الأرقام (1 - 89)
+                    </button>
+                    <button onclick="setRange('1-30')" id="range-1-30" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition">
+                        المجموعة الأولى (1 - 30)
+                    </button>
+                    <button onclick="setRange('31-60')" id="range-31-60" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition">
+                        المجموعة الثانية (31 - 60)
+                    </button>
+                    <button onclick="setRange('61-89')" id="range-61-89" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition">
+                        المجموعة الثالثة (61 - 89)
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة بطاقات الطلاب الـ 89 -->
+            <div id="students-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- يتم توليد البطاقات تلقائياً -->
+            </div>
+        </section>
+
+        <!-- ==================== القسم الثاني: لوحة تحكم المعلمة ==================== -->
+        <section id="view-teacher" class="hidden space-y-6">
+            <!-- شاشة قفل المعلمة -->
+            <div id="teacher-login-box" class="max-w-md mx-auto bg-white rounded-3xl p-8 shadow-xl border-4 border-sky-300 text-center space-y-5 my-8">
+                <div class="w-20 h-20 bg-blue-100 text-blue-700 rounded-3xl flex items-center justify-center text-4xl mx-auto shadow-inner">
+                    👩‍🏫
+                </div>
+                <div>
+                    <h2 class="text-2xl font-black text-blue-950">بوابة المعلمة المبدعة</h2>
+                    <p class="text-sm font-semibold text-slate-500 mt-1">أدخلي الرمز السري لإدارة التسجيلات ومنح الأوسمة والشهادات</p>
+                </div>
+                <input type="password" id="teacher-pin-input" onkeyup="if(event.key==='Enter') verifyTeacherPin()" placeholder="••••" 
+                    class="w-full text-center text-2xl tracking-widest p-3.5 bg-sky-50 border-2 border-sky-300 rounded-2xl font-black text-blue-900 focus:outline-none focus:border-blue-600">
+                <button onclick="verifyTeacherPin()" class="w-full py-3.5 bg-gradient-to-l from-blue-700 to-sky-600 hover:from-blue-800 hover:to-sky-700 text-white font-black rounded-2xl shadow-lg transition">
+                    دخول إلى لوحة التحكم 🔓
+                </button>
+                <p class="text-xs text-slate-400">الرمز الافتراضي: 1234 (يمكن تغييره من الإعدادات)</p>
+            </div>
+
+            <!-- لوحة التحكم الفعلية بعد تسجيل الدخول -->
+            <div id="teacher-dashboard" class="hidden space-y-6">
+                <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-sky-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-blue-950">لوحة إدارة مبادرة "حكاية بصوتي"</h2>
+                        <p class="text-xs sm:text-sm font-bold text-slate-500">متابعة أبطال الصف الـ 89، منح الأوسمة، كتابة عبارات التعزيز، وإصدار الشهادات</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openBulkNamesModal()" class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <span>📝</span>
+                            <span>إدارة وتصدير الأسماء (89)</span>
+                        </button>
+                        <button onclick="openStoriesManagerModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <span>📚</span>
+                            <span>إدارة القصص الإلزامية (3 أيام)</span>
+                        </button>
+                        <button onclick="openSettingsModal()" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow transition flex items-center gap-2 text-sm">
+                            <span>⚙️</span>
+                            <span>إعدادات المدرسة والرمز</span>
+                        </button>
+                        <button onclick="logoutTeacher()" class="px-4 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl transition text-sm">
+                            خروج 🔒
+                        </button>
+                    </div>
+                </div>
+
+                <!-- جدول إدارة الطلاب -->
+                <div class="bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden">
+                    <div class="p-4 bg-sky-50 border-b border-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <span class="font-black text-blue-950">📋 سجل الطلاب والتسجيلات (89 طالباً)</span>
+                        <input type="text" id="teacher-search-input" oninput="renderTeacherTable()" placeholder="بحث سريع في الجدول..." 
+                            class="px-4 py-2 bg-white border border-sky-300 rounded-xl text-sm font-bold focus:outline-none focus:border-blue-600">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse">
+                            <thead>
+                                <tr class="bg-blue-900 text-white text-xs sm:text-sm">
+                                    <th class="py-3 px-4">#</th>
+                                    <th class="py-3 px-4">اسم الطالب (قابل للتعديل)</th>
+                                    <th class="py-3 px-4">الحكاية والتسجيل</th>
+                                    <th class="py-3 px-4">الأوسمة والتعزيز</th>
+                                    <th class="py-3 px-4">التفاعل</th>
+                                    <th class="py-3 px-4 text-center">إجراءات المعلمة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-table-body" class="divide-y divide-sky-100 text-sm">
+                                <!-- يتم تعبئتها ديناميكياً -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== نافذة الطالب التفاعلية (الاستماع + استوديو التسجيل + جدار التشجيع) ==================== -->
+    <div id="student-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border-4 border-sky-400 overflow-hidden flex flex-col max-h-[92vh]">
+            <!-- ترويسة النافذة -->
+            <div class="bg-gradient-to-l from-blue-800 via-blue-700 to-sky-600 p-4 sm:p-5 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="modal-student-number" class="w-11 h-11 rounded-2xl bg-amber-400 text-blue-950 font-black text-lg flex items-center justify-center shadow">1</span>
+                    <div>
+                        <h3 id="modal-student-name" class="text-xl sm:text-2xl font-black">اسم الطالب</h3>
+                        <p class="text-xs text-sky-100 font-bold">استوديو حكاية بصوتي وجدار التشجيع التفاعلي</p>
+                    </div>
+                </div>
+                <button onclick="closeStudentModal()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-black text-lg transition">✕</button>
+            </div>
+
+            <!-- جسم النافذة القابل للتمرير -->
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-6">
+
+                <!-- 1. قسم عرض الحكاية المسجلة حالياً والتفاعل معها -->
+                <div id="existing-recording-section" class="hidden space-y-4 bg-gradient-to-b from-sky-50 to-white p-4 sm:p-5 rounded-2xl border-2 border-sky-300 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">✅ حكاية منشورة ومسموعة</span>
+                            <h4 id="display-story-title" class="text-lg sm:text-xl font-black text-blue-950 mt-1.5">عنوان القصة</h4>
+                        </div>
+                        <button onclick="toggleRecorderBox()" class="px-3.5 py-2 bg-blue-100 hover:bg-blue-200 text-blue-800 font-extrabold rounded-xl text-xs transition">
+                            🔄 تسجيل حكاية جديدة / تحديث
+                        </button>
+                    </div>
+
+                    <!-- مشغل الصوت -->
+                    <div class="bg-white p-3 rounded-xl shadow-sm border border-sky-200">
+                        <audio id="existing-audio-player" controls class="w-full h-11"></audio>
+                    </div>
+
+                    <!-- مساحة التعزيز ورسالة المعلمة البارزة -->
+                    <div id="teacher-feedback-box" class="hidden bg-gradient-to-br from-blue-50 via-sky-50 to-amber-50 border-2 border-amber-400 p-4 rounded-2xl shadow-md space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200/80 pb-2">
+                            <span class="font-black text-blue-900 text-sm sm:text-base flex items-center gap-1.5">
+                                <span>💌</span>
+                                <span>بطاقة تعزيز وفخر من معلمتك:</span>
+                            </span>
+                            <div id="display-teacher-badges-list" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <p id="display-teacher-comment" class="text-slate-800 text-sm sm:text-base font-bold leading-relaxed bg-white/80 p-3 rounded-xl border border-sky-100"></p>
+                    </div>
+
+                    <!-- أزرار التشجيع التفاعلية -->
+                    <div class="space-y-2">
+                        <div class="text-xs font-extrabold text-slate-600">🎉 شجّع البطل بلمسة واحدة:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button onclick="sendCheer('clap', '👏', event)" class="p-2.5 bg-white hover:bg-amber-50 border-2 border-amber-200 rounded-2xl flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                                <span class="text-2xl">👏</span>
+                                <span class="text-xs font-black text-slate-700">رائع 👏</span>
+                                <span id="cheer-count-clap" class="text-xs font-black text-amber-600 bg-amber-100 px-2 rounded-full">0</span>
+                            </button>
+                            <button onclick="sendCheer('mic', '🌟', event)" class="p-2.5 bg-white hover:bg-sky-50 border-2 border-sky-200 rounded-2xl flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                                <span class="text-2xl">🌟</span>
+                                <span class="text-xs font-black text-slate-700">صوت مبدع 🌟</span>
+                                <span id="cheer-count-mic" class="text-xs font-black text-blue-600 bg-sky-100 px-2 rounded-full">0</span>
+                            </button>
+                            <button onclick="sendCheer('heart', '❤️', event)" class="p-2.5 bg-white hover:bg-rose-50 border-2 border-rose-200 rounded-2xl flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                                <span class="text-2xl">❤️</span>
+                                <span class="text-xs font-black text-slate-700">قراءة معبرة ❤️</span>
+                                <span id="cheer-count-heart" class="text-xs font-black text-rose-600 bg-rose-100 px-2 rounded-full">0</span>
+                            </button>
+                            <button onclick="sendCheer('star', '⭐', event)" class="p-2.5 bg-white hover:bg-yellow-50 border-2 border-yellow-200 rounded-2xl flex flex-col items-center gap-1 shadow-sm active:scale-95 transition">
+                                <span class="text-2xl">⭐</span>
+                                <span class="text-xs font-black text-slate-700">نجم متألق ⭐</span>
+                                <span id="cheer-count-star" class="text-xs font-black text-yellow-700 bg-yellow-100 px-2 rounded-full">0</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- جدار ملصقات التشجيع السريعة من ولي الأمر والزملاء -->
+                    <div class="bg-blue-50/70 border border-sky-200 rounded-2xl p-3.5 space-y-3">
+                        <div class="text-xs font-black text-blue-900 flex items-center gap-1.5">
+                            <span>💬</span>
+                            <span>أرسل بطاقة تشجيع سريعة من ولي الأمر أو الزملاء:</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button onclick="addQuickStickerNote('ما شاء الله قراءة رائعة يا بطل! 🌟')" class="text-xs font-bold bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-sky-300 px-3 py-1.5 rounded-xl transition shadow-sm">
+                                + ما شاء الله قراءة رائعة يا بطل! 🌟
+                            </button>
+                            <button onclick="addQuickStickerNote('صوتك واثق وجميل جداً! 👏')" class="text-xs font-bold bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-sky-300 px-3 py-1.5 rounded-xl transition shadow-sm">
+                                + صوتك واثق وجميل جداً! 👏
+                            </button>
+                            <button onclick="addQuickStickerNote('أحسنت يا نجم الصف الثالث! 🎤')" class="text-xs font-bold bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-sky-300 px-3 py-1.5 rounded-xl transition shadow-sm">
+                                + أحسنت يا نجم الصف الثالث! 🎤
+                            </button>
+                            <button onclick="addQuickStickerNote('قراءة معبرة وممتعة جداً! ❤️')" class="text-xs font-bold bg-white hover:bg-blue-600 hover:text-white text-blue-800 border border-sky-300 px-3 py-1.5 rounded-xl transition shadow-sm">
+                                + قراءة معبرة وممتعة جداً! ❤️
+                            </button>
+                        </div>
+                        <div id="student-stickers-wall" class="flex flex-wrap gap-1.5 pt-1">
+                            <!-- تظهر الملصقات هنا -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. استوديو التسجيل التفاعلي للطالب -->
+                <div id="recorder-wrapper" class="space-y-5">
+                    <!-- اختيار القصة الإلزامية أو الإضافية أو كتابة عنوان خاص -->
+                    <div class="bg-sky-50/90 border-2 border-sky-300 rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="font-extrabold text-blue-900 text-sm sm:text-base flex items-center gap-1.5">
+                                <span>📌</span>
+                                <span>الخطوة 1: اختر القصة أو اكتب عنوان حكايتك</span>
+                            </label>
+                            <span class="bg-amber-400 text-slate-900 text-xs font-black px-2.5 py-0.5 rounded-full">إلزامية للجميع</span>
+                        </div>
+
+                        <!-- تبديل بين القصة الإلزامية أو حكاية إضافية / خاصة -->
+                        <div class="flex gap-2 bg-white p-1.5 rounded-xl border border-sky-200">
+                            <button type="button" id="mode-mandatory-btn" onclick="setStoryMode('mandatory')" class="flex-1 py-2 px-3 rounded-lg font-extrabold text-xs sm:text-sm bg-blue-600 text-white shadow-sm transition">
+                                📌 القصة الإلزامية الحالية
+                            </button>
+                            <button type="button" id="mode-extra-btn" onclick="setStoryMode('extra')" class="flex-1 py-2 px-3 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-sky-50 transition">
+                                ✨ قصص مقترحة أو عنوان خاص
+                            </button>
+                        </div>
+
+                        <div id="extra-story-selector-box" class="hidden space-y-2">
+                            <select id="preset-stories-select" onchange="handleStorySelect()" class="w-full p-3 bg-white border-2 border-sky-300 rounded-xl font-bold text-slate-700 focus:outline-none focus:border-blue-600 text-sm">
+                                <option value="">-- اختر من القصص المقترحة الـ 5 أو اكتب عنواناً خاصاً --</option>
+                                <option value="0">1. الأرنب الذكي والسلحفاة المثابرة 🐢🐇</option>
+                                <option value="1">2. سر الشجرة الطيبة في قريتنا 🌳✨</option>
+                                <option value="2">3. رحلة قطرة ماء إلى السحاب 💧☁️</option>
+                                <option value="3">4. الصديقان والعصفور الصغير 🐦💛</option>
+                                <option value="4">5. مغامرة كتاب في مكتبة المدرسة 📖🚀</option>
+                                <option value="custom">✍️ قصة من اختياري (اكتب العنوان بنفسك)...</option>
+                            </select>
+                        </div>
+
+                        <input type="text" id="story-title-input" readonly placeholder="عنوان القصة أو حكايتك الخاصة..." 
+                            class="w-full p-3 bg-white border-2 border-blue-300 rounded-xl font-black text-blue-900 focus:outline-none text-sm sm:text-base">
+
+                        <!-- صندوق نص القصة للقراءة المباشرة مع أزرار تكبير/تصغير الخط وتتبع الجمل باللمس -->
+                        <div id="story-script-box" class="bg-white p-4 rounded-xl border-2 border-dashed border-blue-400 shadow-inner space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-100 pb-2">
+                                <span class="text-xs font-extrabold text-blue-700 bg-sky-100 px-2.5 py-1 rounded-lg">📖 اقرأ النص مباشرة أثناء التسجيل (المس السطر لتظليله)</span>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="adjustScriptFontSize(-2)" class="w-7 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-blue-900 font-black text-xs">أ-</button>
+                                    <button type="button" onclick="adjustScriptFontSize(2)" class="w-7 h-7 rounded-lg bg-sky-100 hover:bg-sky-200 text-blue-900 font-black text-xs">أ+</button>
+                                </div>
+                            </div>
+                            <div id="story-script-text" class="text-slate-800 text-lg leading-relaxed font-bold"></div>
+                        </div>
+                    </div>
+
+                    <!-- المسجل الصوتي التفاعلي المباشر (حد أقصى دقيقتين 02:00 / 120 ثانية) -->
+                    <div class="bg-gradient-to-b from-blue-50 to-sky-100/70 border-2 border-blue-300 rounded-2xl p-5 text-center space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-blue-950 text-sm sm:text-base">🎙️ الخطوة 2: استوديو التسجيل الصوتي</span>
+                            <span id="recording-timer" class="font-mono font-black text-lg text-blue-700 bg-white px-3 py-1 rounded-xl border border-sky-200 shadow-sm">00:00 / 02:00</span>
+                        </div>
+
+                        <!-- شاشة العد التنازلي 3-2-1 -->
+                        <div id="countdown-overlay" class="hidden py-4">
+                            <div class="text-sm font-extrabold text-blue-800 mb-1">استعد للقراءة يا بطل...</div>
+                            <div id="countdown-number" class="text-5xl font-black text-amber-500 animate-bounce">3</div>
+                        </div>
+
+                        <!-- الموجات الصوتية الحية المتفاعلة مع الميكروفون -->
+                        <div id="live-visualizer" class="h-14 flex items-center justify-center gap-1.5 bg-white/80 rounded-2xl px-4 border border-sky-200">
+                            <div class="vis-bar w-2 h-4 bg-blue-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-6 bg-sky-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-8 bg-blue-600 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-5 bg-indigo-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-10 bg-blue-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-7 bg-sky-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-9 bg-blue-600 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-4 bg-indigo-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-8 bg-blue-500 rounded-full transition-all duration-75"></div>
+                            <div class="vis-bar w-2 h-5 bg-sky-500 rounded-full transition-all duration-75"></div>
+                        </div>
+
+                        <p id="recorder-status-text" class="text-xs sm:text-sm font-bold text-slate-600">
+                            اضغط على زر "بدء التسجيل" عندما تكون مستعداً
+                        </p>
+
+                        <!-- أزرار التحكم بالتسجيل -->
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            <button type="button" id="btn-start-record" onclick="startRecordingWithCountdown()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white font-black rounded-2xl shadow-lg flex items-center gap-2 transition active:scale-95">
+                                <span class="w-3 h-3 bg-white rounded-full animate-pulse"></span>
+                                <span>بدء التسجيل 🎙️</span>
+                            </button>
+
+                            <button type="button" id="btn-pause-record" onclick="togglePauseRecording()" class="hidden px-4 py-3 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-2xl shadow transition">
+                                ⏸️ إيقاف مؤقت
+                            </button>
+
+                            <button type="button" id="btn-stop-record" onclick="stopRecording()" class="hidden px-5 py-3 bg-slate-800 hover:bg-slate-900 text-white font-black rounded-2xl shadow-lg transition">
+                                ⏹️ إنهاء التسجيل
+                            </button>
+
+                            <button type="button" onclick="simulateRecording()" class="px-4 py-3 bg-sky-200 hover:bg-sky-300 text-blue-950 font-extrabold rounded-2xl text-xs transition" title="للاختبار السريع بدون ميكروفون">
+                                ✨ تجربة محاكاة صوتية
+                            </button>
+                        </div>
+
+                        <!-- معاينة التسجيل قبل الإرسال -->
+                        <div id="preview-box" class="hidden pt-3 border-t border-blue-200 space-y-3">
+                            <div class="text-xs font-black text-emerald-700">🎧 استمع إلى تسجيلك قبل الإرسال:</div>
+                            <audio id="preview-audio-player" controls class="w-full h-10"></audio>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <button type="button" onclick="submitRecording()" id="btn-submit-recording" class="px-6 py-3 bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-2xl shadow-lg transition flex items-center gap-2">
+                                    <span>🚀</span>
+                                    <span>اعتماد وإرسال حكايتي الآن!</span>
+                                </button>
+                                <button type="button" onclick="resetRecorderUI()" class="px-4 py-3 bg-white border border-slate-300 text-slate-700 font-bold rounded-2xl text-xs hover:bg-slate-50">
+                                    🔄 إعادة التسجيل
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة القارئ التفاعلي للقصة الإلزامية ==================== -->
+    <div id="mandatory-preview-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border-4 border-sky-400 overflow-hidden">
+            <div class="bg-gradient-to-l from-blue-800 to-sky-600 p-4 text-white flex items-center justify-between">
+                <h3 class="font-black text-lg">📖 القارئ التفاعلي للقصة الإلزامية</h3>
+                <button onclick="closeMandatoryPreviewModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 id="preview-mandatory-title" class="text-xl font-black text-blue-900"></h4>
+                    <div class="flex items-center gap-1.5 bg-sky-100 px-2.5 py-1 rounded-xl">
+                        <span class="text-xs font-bold text-blue-800">حجم الخط:</span>
+                        <button onclick="adjustModalReaderFont(-2)" class="w-7 h-7 bg-white rounded-lg font-black text-blue-900 shadow-sm">أ-</button>
+                        <button onclick="adjustModalReaderFont(2)" class="w-7 h-7 bg-white rounded-lg font-black text-blue-900 shadow-sm">أ+</button>
+                    </div>
+                </div>
+                <p class="text-xs font-bold text-slate-500">💡 اضغط على أي جملة لتظليلها باللون الأصفر ومتابعة قراءتك بسهولة:</p>
+                <div id="preview-mandatory-text" class="text-xl leading-loose font-bold text-slate-800 bg-sky-50/80 p-5 rounded-2xl border-2 border-sky-200 max-h-[50vh] overflow-y-auto"></div>
+                <div class="text-center pt-1">
+                    <button onclick="closeMandatoryPreviewModal()" class="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white font-black rounded-2xl shadow-lg transition">
+                        فهمت القصة، سأبحث عن اسمي وأسجلها الآن 🎙️
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة إدارة القصص الإلزامية (كل 3 أيام) ==================== -->
+    <div id="stories-manager-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border-4 border-indigo-400 overflow-hidden">
+            <div class="bg-indigo-700 p-4 text-white flex items-center justify-between">
+                <h3 class="font-black text-lg">📚 إدارة القصص الإلزامية (تفتح كل 3 أيام)</h3>
+                <button onclick="closeStoriesManagerModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
+                    <div class="text-sm font-black text-blue-900">📌 القصة الإلزامية النشطة حالياً:</div>
+                    <div id="manager-current-story" class="text-base font-extrabold text-indigo-700"></div>
+                    <p class="text-xs text-slate-600">تنتقل المبادرة تلقائياً للقصة التالية كل <strong>3 أيام</strong>، ويمكنكِ التبديل يدوياً أو إضافة قصة جديدة:</p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button onclick="advanceMandatoryStoryManually()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-xs shadow">
+                            ⏭️ فتح القصة الإلزامية التالية الآن
+                        </button>
+                        <button onclick="resetMandatoryCycleTimer()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-xs shadow">
+                            🔄 إعادة ضبط عداد الـ 3 أيام للقصة الحالية
+                        </button>
+                    </div>
+                </div>
+
+                <!-- إضافة قصة جديدة للقائمة -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 space-y-2">
+                    <div class="text-xs font-black text-amber-950">➕ إضافة قصة إلزامية جديدة للقائمة:</div>
+                    <input type="text" id="new-story-title-input" placeholder="عنوان القصة الجديدة..." class="w-full p-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold">
+                    <textarea id="new-story-text-input" rows="2" placeholder="نص القصة المشكّل ليقرأه الطلاب..." class="w-full p-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold"></textarea>
+                    <button onclick="addCustomStoryToList()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-black rounded-xl text-xs shadow">
+                        إضافة القصة للقائمة 📥
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="text-xs font-extrabold text-slate-600">جدول القصص الإلزامية المبرمجة:</div>
+                    <div id="mandatory-stories-list" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تقييم المعلمة ومنح الأوسمة وعبارة التعزيز ==================== -->
+    <div id="teacher-eval-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border-4 border-sky-400 overflow-hidden">
+            <div class="bg-gradient-to-l from-blue-800 to-sky-600 p-4 text-white flex items-center justify-between">
+                <h3 class="font-black text-lg">🏅 مساحة التعزيز ومنح الأوسمة للطالب</h3>
+                <button onclick="closeTeacherEvalModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-4 max-h-[84vh] overflow-y-auto">
+                <div class="font-black text-blue-900 text-base bg-sky-50 p-3 rounded-xl border border-sky-200" id="eval-student-title">الطالب: ...</div>
+                
+                <!-- اختيار أيقونات وأوسمة التعزيز الثلاثة المحددة -->
+                <div>
+                    <label class="block text-xs sm:text-sm font-extrabold text-slate-700 mb-2">🎖️ اختر أوسمة التعزيز (يمكنك اختيار وسام واحد أو أكثر):</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer border-2 border-sky-200 rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 hover:bg-sky-50 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                            <input type="checkbox" value="👏 وسام القارئ الواثق" class="eval-badge-checkbox hidden">
+                            <span class="text-3xl">👏</span>
+                            <span class="text-xs font-black text-slate-800">وسام القارئ الواثق</span>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-sky-200 rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 hover:bg-sky-50 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                            <input type="checkbox" value="🎤 وسام صاحب الصوت الجميل" class="eval-badge-checkbox hidden">
+                            <span class="text-3xl">🎤</span>
+                            <span class="text-xs font-black text-slate-800">وسام صاحب الصوت الجميل</span>
+                        </label>
+
+                        <label class="cursor-pointer border-2 border-sky-200 rounded-2xl p-3 flex flex-col items-center text-center gap-1.5 hover:bg-sky-50 transition has-[:checked]:border-blue-600 has-[:checked]:bg-blue-50">
+                            <input type="checkbox" value="⭐ وسام نجم التطور" class="eval-badge-checkbox hidden">
+                            <span class="text-3xl">⭐</span>
+                            <span class="text-xs font-black text-slate-800">وسام نجم التطور</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- مساحة كتابة عبارة تعزيزية جميلة للطالب -->
+                <div class="bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-3.5 space-y-2.5">
+                    <label class="block text-xs sm:text-sm font-extrabold text-amber-950">💌 مساحة التعزيز (اكتبي عبارة جميلة مخصصة للطالب):</label>
+                    
+                    <!-- أزرار عبارات تعزيزية سريعة -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="insertQuickPraise('قراءتك الواثقة وصوتك الجميل جعلا الحكاية تنبض بالحياة، فخورة بك جداً يا بطل! 👏')" class="text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg transition">
+                            + قراءة واثقة وصوت جميل 👏
+                        </button>
+                        <button type="button" onclick="insertQuickPraise('تطور رائع ومخارج حروف واضحة ومُعبّرة، استمر في تألقك يا نجم القراءة! ⭐')" class="text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg transition">
+                            + تطور رائع ومخارج واضحة ⭐
+                        </button>
+                        <button type="button" onclick="insertQuickPraise('أداء إذاعي مذهل وإلقاء مشوّق يستحق التصفيق، بارك الله فيك وفي أسرتك! 🎤')" class="text-[11px] font-bold bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-lg transition">
+                            + أداء إذاعي مذهل 🎤
+                        </button>
+                    </div>
+
+                    <textarea id="eval-comment-input" rows="3" placeholder="اكتبي هنا عبارة تشجيعية جميلة تظهر للطالب وولي أمره في بطاقة الفخر..." 
+                        class="w-full p-3 bg-white border-2 border-amber-300 rounded-xl font-bold text-slate-800 focus:outline-none focus:border-blue-600 text-sm"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <input type="checkbox" id="eval-approved-checkbox" checked class="w-5 h-5 accent-emerald-600 rounded">
+                    <label for="eval-approved-checkbox" class="text-sm font-bold text-slate-700">اعتماد الحكاية كـ "منجزة ومتميزة"</label>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeTeacherEvalModal()" class="px-4 py-2.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-sm">إلغاء</button>
+                    <button onclick="saveTeacherEvaluation()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl shadow text-sm">حفظ التعزيز والأوسمة 🌟</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة إدارة وتصدير الأسماء الـ 89 ==================== -->
+    <div id="bulk-names-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border-4 border-blue-400 overflow-hidden">
+            <div class="bg-blue-700 p-4 text-white flex items-center justify-between">
+                <h3 class="font-black text-lg">📝 إدارة وتصدير قائمة الأسماء (89 طالباً)</h3>
+                <button onclick="closeBulkNamesModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p class="text-xs font-bold text-slate-600">يمكنكِ تعديل الأسماء هنا (اسم واحد في كل سطر من 1 إلى 89) أو نسخ القائمة لتثبيتها في ملف GitHub:</p>
+                <textarea id="bulk-names-textarea" rows="10" class="w-full p-3 bg-sky-50 border-2 border-sky-300 rounded-2xl font-bold text-sm focus:outline-none focus:border-blue-600"></textarea>
+                <div class="flex flex-wrap justify-between items-center gap-2">
+                    <button onclick="copyNamesListToClipboard()" class="px-4 py-2 bg-sky-100 hover:bg-sky-200 text-blue-900 rounded-xl font-extrabold text-xs border border-sky-300">
+                        📋 نسخ القائمة
+                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="closeBulkNamesModal()" class="px-4 py-2 bg-slate-200 rounded-xl font-bold text-sm">إلغاء</button>
+                        <button onclick="saveBulkNames()" class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl text-sm shadow">حفظ وتحديث الأسماء ✅</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة إعدادات المدرسة واسم المعلمة والرمز ==================== -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border-4 border-sky-400 overflow-hidden">
+            <div class="bg-sky-700 p-4 text-white flex items-center justify-between">
+                <h3 class="font-black text-lg">⚙️ إعدادات المبادرة والشهادة</h3>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المدرسة:</label>
+                    <input type="text" id="setting-school-name" class="w-full p-2.5 bg-sky-50 border border-sky-300 rounded-xl font-bold text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم المعلمة:</label>
+                    <input type="text" id="setting-teacher-name" class="w-full p-2.5 bg-sky-50 border border-sky-300 rounded-xl font-bold text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">اسم مديرة المدرسة (يظهر في التذييل):</label>
+                    <input type="text" id="setting-principal-name" class="w-full p-2.5 bg-sky-50 border border-sky-300 rounded-xl font-bold text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 mb-1">رمز دخول لوحة المعلمة:</label>
+                    <input type="text" id="setting-teacher-pin" class="w-full p-2.5 bg-sky-50 border border-sky-300 rounded-xl font-bold text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeSettingsModal()" class="px-4 py-2 bg-slate-200 rounded-xl font-bold text-sm">إلغاء</button>
+                    <button onclick="saveAppSettings()" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-black rounded-xl text-sm shadow">حفظ الإعدادات 💾</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== منطقة طباعة الشهادة الفورية ==================== -->
+    <div id="certificate-print-area" class="hidden">
+        <div class="border-[12px] border-double border-blue-800 bg-gradient-to-br from-white via-sky-50 to-amber-50/40 p-10 rounded-3xl max-w-3xl w-full text-center space-y-5 shadow-2xl relative">
+            <div class="text-sm font-black text-blue-700" id="cert-school-name">مدرسة الإبداع للطفولة المبكرة</div>
+            <div class="inline-block bg-amber-400 text-blue-950 px-5 py-1 rounded-full text-xs font-black">🌟 نجوم تضيء عالم القراءة</div>
+            <h1 class="text-4xl font-black text-blue-950">شهادة شكر وتقدير</h1>
+            <p class="text-lg font-bold text-slate-600">تتقدم إدارة مبادرة <span class="text-blue-800 font-black">"حكاية بصوتي 🎙️📚"</span> بالصف الثالث الابتدائي بجزيل الشكر والتقدير للبطل المبدع:</p>
+            <div id="cert-student-name" class="text-3xl font-black text-blue-800 underline decoration-amber-400 decoration-4 underline-offset-8 py-2">اسم الطالب</div>
+            <p class="text-base font-bold text-slate-700">وذلك لتميزه في قراءة وإلقاء حكاية: <span id="cert-story-title" class="font-black text-indigo-800">"عنوان القصة"</span></p>
+            <div id="cert-badges-box" class="flex flex-wrap justify-center gap-2 py-1"></div>
+            <p id="cert-teacher-comment" class="text-sm font-bold text-slate-700 italic bg-white/80 p-3 rounded-xl border border-sky-200 max-w-xl mx-auto"></p>
+            <div class="pt-6 flex justify-between items-center px-8 text-sm font-black text-blue-950">
+                <div>
+                    <div>معلمة الصف</div>
+                    <div id="cert-teacher-name" class="text-blue-700 mt-1">بدرية حكمي</div>
+                </div>
+                <div class="text-3xl">🏅</div>
+                <div>
+                    <div>شعار المبادرة</div>
+                    <div class="text-xs text-slate-500 mt-1">أقرأ بطلاقة.. وأحكي بثقة.. وأترك أثرا</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-blue-950 text-sky-100 py-4 px-4 border-t-2 border-amber-400/50 mt-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm font-bold text-center">
+            <div>مبادرة حكاية بصوتي 🎙️📚 — نجوم تضيء عالم القراءة</div>
+            <div id="footer-credits" class="text-amber-300 font-extrabold">إعداد المعلمة: بدرية حكمي | مديرة المدرسة: غادة أبو راسين</div>
+        </div>
+    </footer>
+
+    <!-- إشعار منبثق -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-blue-950 text-white px-6 py-3 rounded-2xl shadow-2xl font-bold text-sm z-50 hidden items-center gap-2 border border-amber-400">
+        <span id="toast-text">تم بنجاح!</span>
+    </div>
+
+    <!-- ==================== السكربت والمنطق البرمجي ==================== -->
+    <script>
+        // الثوابت ومفاتيح التخزين المحلي
+        const TOTAL_STUDENTS = 89;
+        const STORAGE_STUDENTS_KEY = 'hikaya_bisawti_students_v1';
+        const STORAGE_SETTINGS_KEY = 'hikaya_bisawti_settings_v1';
+
+        // القائمة الكاملة لـ 89 طالباً مرقمين من 1 إلى 89
+        const DEFAULT_BOYS_NAMES = [
+            "أسامة حكمي",
+            "إبراهيم مدحلي",
+            "أنس عداوي",
+            "أنس فقيه",
+            "البراء حربي",
+            "البراء مباركي",
+            "إلياس حدادي",
+            "إياد هبه",
+            "إياد مصلح",
+            "بتال مدخلي",
+            "بسام الحريصي",
+            "تركي العسيري",
+            "تركي أحمديني",
+            "تركي رمزي",
+            "ثامر الحربي",
+            "ثامر المالكي",
+            "جواد الشهري",
+            "حسين نخيفي",
+            "حسين ماجد",
+            "خالد أبو دية",
+            "راكان طميحي",
+            "راكان كريري",
+            "رعد عسيري",
+            "رواد جعفري",
+            "رواد نامس",
+            "ريان الحارثي",
+            "زياد النجدي",
+            "زياد سعود",
+            "زيد الفيفي",
+            "سعد الفيفي",
+            "سعود حمود",
+            "سند حكمي",
+            "شادي مدخلي",
+            "شافي حريصي",
+            "طارق عواجي",
+            "عادل فهد",
+            "عادل اللغبي",
+            "عبد الحكيم السيد",
+            "عبد الرحمن حقوي",
+            "عبد الرحمن عواجي",
+            "عبد الإله حبادي",
+            "عبد الرحمن بكرين",
+            "عبد الرحمن وائل",
+            "عبد الرحمن شوك",
+            "عبد العزيز اليامي",
+            "عبد العزيز أبو عمرين",
+            "عبد العزيز فواز",
+            "عبدالله جيلان",
+            "عبد الوهاب سليماني",
+            "عز عسيري",
+            "علي فهد",
+            "علي بدر",
+            "علي عيسى",
+            "عناد تركي",
+            "عمر بكري",
+            "عيسى وجدي",
+            "غسان كلفوت",
+            "فادي زيلعي",
+            "فراس زعكان",
+            "فراس حمدي",
+            "فهد موهوب",
+            "فيصل حكمي",
+            "فيصل المالكي",
+            "قصي عبده",
+            "قصي النش",
+            "كرم ناصر",
+            "محمد محاصي",
+            "محمد ثامر",
+            "محمد حسن",
+            "محمد سلطان",
+            "محمد طارق",
+            "محمد عادل",
+            "محمد فهد",
+            "محمد اليامي",
+            "محمد عماد",
+            "محمد عسيري",
+            "مدني بشكور",
+            "مشعل العماري",
+            "معاذ عواجي",
+            "منصور حمدي",
+            "موسى شبيلي",
+            "نايف محمد",
+            "ياسر موسى",
+            "يامن بركات",
+            "عبد الرحمن فقيهي",
+            "عبد المجيد الخامري",
+            "علي ماجد",
+            "عثمان أيوب",
+            "علان بخيت"
+        ];
+
+        // قائمة القصص المقترحة والإلزامية (5 قصص مشكّلة للقراءة الطليقة)
+        let PRESET_STORIES = [
+            {
+                title: "الأرنب الذكي والسلحفاة المثابرة 🐢🐇",
+                text: "فِي غَابَةٍ خَضْرَاءَ جَمِيلَةٍ، تَحَدَّى أَرْنَبٌ سَرِيعٌ سُلَحْفَاةً صَبُورَةً فِي سِبَاقِ الجَرْيِ. قَفَزَ الأَرْنَبُ بِسُرْعَةٍ ثُمَّ نَامَ تَحْتَ ظِلِّ شَجَرَةٍ، بَيْنَمَا وَاصَلَتِ السُّلَحْفَاةُ مَسِيرَهَا بِثَبَاتٍ وَهُدُوءٍ حَتَّى وَصَلَتْ إِلَى خَطِّ النِّهَايَةِ أَوَّلاً. فَتَعَلَّمَ الجَمِيعُ أَنَّ المِثَابَرَةَ وَالِاسْتِمْرَارَ يَحْقِقَانِ النَّجَاحَ."
+            },
+            {
+                title: "سر الشجرة الطيبة في قريتنا 🌳✨",
+                text: "فِي وَسَطِ القَرْيَةِ وَقَفَتْ شَجَرَةٌ كَبِيرَةٌ تُظِلُّ المَارَّةَ وَتُغَرِّدُ فَوْقَ أَغْصَانِهَا العَصَافِيرُ. كَانَ الأَطْفَالُ يَسْقُونَهَا كُلَّ صَبَاحٍ وَيُحَافِظُونَ عَلَى نَظَافَةِ مَكَانِهَا، فَأَثْمَرَتْ فَاكِهَةً لَذِيذَةً وَمَلَأَتِ القَرْيَةَ بِالبَهْجَةِ وَالجَمَالِ."
+            },
+            {
+                title: "رحلة قطرة ماء إلى السحاب 💧☁️",
+                text: "خَرَجَتْ قَطْرَةُ مَاءٍ صَغِيرَةٌ مِنْ بَحْرٍ وَاسِعٍ، وَمَعَ دِفْءِ الشَّمْسِ صَعِدَتْ إِلَى الأَعَالِي لِتَصْبِحَ سَحَابَةً بَيْضَاءَ نَقِيَّةً. سَافَرَتِ السَّحَابَةُ فَوْقَ الحُقُولِ وَالجِبَالِ، ثُمَّ أَنْزَلَتْ غَيْثاً نَافِعاً يَرْوِي الزَّرْعَ وَيُسْعِدُ النَّاسَ."
+            },
+            {
+                title: "الصديقان والعصفور الصغير 🐦💛",
+                text: "وَجَدَ صَدِيقَانِ عُصْفُوراً صَغِيراً سَقَطَ مِنْ عُشِّهِ وَلَمْ يَقْوَ عَلَى الطَّيَرَانِ. قَدَّمَا لَهُ الحُبَّ وَالمَاءَ بِرِفْقٍ وَحَنَانٍ، وَعِنْدَمَا قَوِيَتْ أَجْنِحَتُهُ عَادَ إِلَى عُشِّهِ وَغَرَّدَ لَهُمَا أَجْمَلَ لَحْنٍ عُرْفَاناً بِالجَمِيلِ."
+            },
+            {
+                title: "مغامرة كتاب في مكتبة المدرسة 📖🚀",
+                text: "فَتَحَ طَالِبٌ مُجْتَهِدٌ كِتَاباً مُصَوَّراً فِي مَكْتَبَةِ المَدْرَسَةِ، فَانْطَلَقَ بِخَيَالِهِ فِي رِحْلَةٍ شَيِّقَةٍ بَيْنَ العُلُومِ وَالحِكَايَاتِ. قَالَ الكِتَابُ مُبْتَسِماً: مَنْ يُصَادِقُنِي يَكْسِبُ عَقْلاً مُنِيراً وَلِسَاناً فَصِيحاً."
+            }
+        ];
+
+        // حالة التطبيق
+        let studentsData = {};
+        let appSettings = {
+            schoolName: "مدرسة الإبداع للطفولة المبكرة",
+            teacherName: "بدرية حكمي",
+            principalName: "غادة أبو راسين",
+            teacherPin: "1234",
+            cycleStartDate: Date.now(),
+            manualStoryOffset: 0,
+            customStories: []
+        };
+
+        let currentFilter = 'all';
+        let currentRange = 'all';
+        let activeStudentId = null;
+        let evalTargetId = null;
+        let teacherLoggedIn = false;
+        let currentStoryMode = 'mandatory';
+        let scriptFontSize = 18;
+        let modalReaderFontSize = 20;
+
+        // متغيرات المسجل الصوتي
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordedBlobBase64 = "";
+        let recordingInterval = null;
+        let recordingSeconds = 0;
+        let isPaused = false;
+        let micStream = null;
+        let audioCtx = null;
+        let analyser = null;
+        let visualizerRaf = null;
+
+        // تهيئة البيانات الافتراضية لجميع الطلاب الـ 89
+        function initDefaultState() {
+            const savedSettings = localStorage.getItem(STORAGE_SETTINGS_KEY);
+            if (savedSettings) {
+                try {
+                    const parsed = JSON.parse(savedSettings);
+                    appSettings = { ...appSettings, ...parsed };
+                    if (Array.isArray(parsed.customStories) && parsed.customStories.length > 0) {
+                        PRESET_STORIES = [...PRESET_STORIES.slice(0, 5), ...parsed.customStories];
+                    }
+                } catch (e) {}
+            }
+
+            const savedStudents = localStorage.getItem(STORAGE_STUDENTS_KEY);
+            let parsedStudents = {};
+            if (savedStudents) {
+                try {
+                    parsedStudents = JSON.parse(savedStudents);
+                } catch (e) {}
+            }
+
+            studentsData = {};
+            for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+                const defaultName = DEFAULT_BOYS_NAMES[i - 1] || `طالب رقم ${i}`;
+                const existing = parsedStudents[i] || {};
+                studentsData[i] = {
+                    id: i,
+                    name: existing.name || defaultName,
+                    hasRecording: existing.hasRecording || false,
+                    storyTitle: existing.storyTitle || "",
+                    audioData: existing.audioData || "",
+                    teacherBadge: existing.teacherBadge || "",
+                    teacherBadges: Array.isArray(existing.teacherBadges) ? existing.teacherBadges : [],
+                    teacherComment: existing.teacherComment || "",
+                    approved: existing.approved || false,
+                    cheers: {
+                        clap: 0,
+                        mic: 0,
+                        star: 0,
+                        heart: 0,
+                        ...(existing.cheers || {})
+                    },
+                    stickers: Array.isArray(existing.stickers) ? existing.stickers : []
+                };
+            }
+        }
+
+        // حفظ بيانات الطلاب في التخزين المحلي
+        function saveStudentsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_STUDENTS_KEY, JSON.stringify(studentsData));
+            } catch (e) {
+                showToast("⚠️ مساحة التخزين ممتلئة قليلاً، يُنصح بتسجيلات قصيرة.");
+            }
+        }
+
+        // حفظ الإعدادات والقصص في التخزين المحلي
+        function saveSettingsToStorage() {
+            try {
+                const extraStories = PRESET_STORIES.slice(5);
+                localStorage.setItem(STORAGE_SETTINGS_KEY, JSON.stringify({
+                    ...appSettings,
+                    customStories: extraStories
+                }));
+            } catch (e) {}
+        }
+
+        // توحيد عرض الأوسمة الثلاثة المخصصة
+        function formatBadgeIcon(badgeStr) {
+            if (!badgeStr) return "";
+            if (badgeStr.includes("القارئ الواثق")) return "👏 وسام القارئ الواثق";
+            if (badgeStr.includes("الصوت الجميل")) return "🎤 وسام صاحب الصوت الجميل";
+            if (badgeStr.includes("نجم التطور")) return "⭐ وسام نجم التطور";
+            return badgeStr;
+        }
+
+        // حساب القصة الإلزامية الحالية (تتجدد تلقائياً كل 3 أيام)
+        function getCurrentMandatoryStoryInfo() {
+            const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+            const start = appSettings.cycleStartDate || Date.now();
+            const elapsed = Math.max(0, Date.now() - start);
+            const autoCycles = Math.floor(elapsed / THREE_DAYS_MS);
+            const totalStageIndex = autoCycles + (appSettings.manualStoryOffset || 0);
+            const storyIndex = ((totalStageIndex % PRESET_STORIES.length) + PRESET_STORIES.length) % PRESET_STORIES.length;
+            const remainingInCycle = THREE_DAYS_MS - (elapsed % THREE_DAYS_MS);
+
+            return {
+                story: PRESET_STORIES[storyIndex],
+                index: storyIndex,
+                stageNumber: totalStageIndex + 1,
+                remainingMs: remainingInCycle
+            };
+        }
+
+        // تحديث شريط القصة الإلزامية والعد التنازلي
+        function updateMandatoryStoryBanner() {
+            const info = getCurrentMandatoryStoryInfo();
+            document.getElementById('banner-story-stage').textContent = info.stageNumber;
+            document.getElementById('banner-story-title').textContent = info.story.title;
+
+            const totalSecs = Math.floor(info.remainingMs / 1000);
+            const days = Math.floor(totalSecs / 86400);
+            const hours = Math.floor((totalSecs % 86400) / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
+
+            const pad = (n) => String(n).padStart(2, '0');
+            document.getElementById('countdown-timer-display').textContent =
+                `${pad(days)} يوم : ${pad(hours)} ساعة : ${pad(mins)} د : ${pad(secs)} ث`;
+        }
+
+        // تحويل النص إلى جمل قابلة للتظليل باللمس (قارئ كاريوكي)
+        function buildInteractiveKaraokeHTML(text) {
+            const sentences = text.split(/(?<=[.،!؟])\s+/);
+            return sentences.map((s) =>
+                `<span class="karaoke-sentence" onclick="toggleKaraokeLine(this)">${s}</span>`
+            ).join(' ');
+        }
+
+        window.toggleKaraokeLine = function(el) {
+            el.classList.toggle('active-line');
+            playCheerSound('pop');
+        };
+
+        window.adjustScriptFontSize = function(delta) {
+            scriptFontSize = Math.max(15, Math.min(30, scriptFontSize + delta));
+            document.getElementById('story-script-text').style.fontSize = `${scriptFontSize}px`;
+        };
+
+        window.adjustModalReaderFont = function(delta) {
+            modalReaderFontSize = Math.max(16, Math.min(34, modalReaderFontSize + delta));
+            document.getElementById('preview-mandatory-text').style.fontSize = `${modalReaderFontSize}px`;
+        };
+
+        window.openMandatoryPreviewModal = function() {
+            const info = getCurrentMandatoryStoryInfo();
+            document.getElementById('preview-mandatory-title').textContent = info.story.title;
+            const textBox = document.getElementById('preview-mandatory-text');
+            textBox.style.fontSize = `${modalReaderFontSize}px`;
+            textBox.innerHTML = buildInteractiveKaraokeHTML(info.story.text);
+            const modal = document.getElementById('mandatory-preview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeMandatoryPreviewModal = function() {
+            const modal = document.getElementById('mandatory-preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // تحديث النصوص التعريفية للترويسة والتذييل
+        function applyHeaderAndFooterCredits() {
+            document.getElementById('header-teacher-name').textContent = appSettings.teacherName || "بدرية حكمي";
+            document.getElementById('header-school-name').textContent = appSettings.schoolName || "مدرسة الإبداع للطفولة المبكرة";
+            document.getElementById('footer-credits').textContent =
+                `إعداد المعلمة: ${appSettings.teacherName || "بدرية حكمي"} | مديرة المدرسة: ${appSettings.principalName || "غادة أبو راسين"}`;
+        }
+
+        // تحديث جميع عناصر الواجهة
+        function renderAll() {
+            applyHeaderAndFooterCredits();
+            updateMandatoryStoryBanner();
+            updateStatsAndLeaderboard();
+            renderStudentsGrid();
+            if (teacherLoggedIn) {
+                renderTeacherTable();
+            }
+        }
+
+        // تحديث الإحصائيات وشريط الإنجاز ومنصة التتويج والشريط المتحرك
+        function updateStatsAndLeaderboard() {
+            let recordedCount = 0;
+            let totalCheers = 0;
+            let totalBadges = 0;
+            const tickerItems = [];
+            const rankedList = [];
+
+            for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+                const st = studentsData[i];
+                if (st.hasRecording) {
+                    recordedCount++;
+                    tickerItems.push(`🎙️ ${st.name} سجل حكاية "${st.storyTitle}"`);
+                }
+                const c = st.cheers || { clap: 0, mic: 0, star: 0, heart: 0 };
+                const stCheers = (c.clap || 0) + (c.mic || 0) + (c.star || 0) + (c.heart || 0);
+                totalCheers += stCheers;
+
+                const badgesArr = (st.teacherBadges && st.teacherBadges.length > 0)
+                    ? st.teacherBadges
+                    : (st.teacherBadge ? [st.teacherBadge] : []);
+                totalBadges += badgesArr.length;
+
+                if (badgesArr.length > 0) {
+                    tickerItems.push(`🏅 ${st.name} حصل على ${badgesArr.map(formatBadgeIcon).join(' و ')}`);
+                }
+
+                const score = (st.hasRecording ? 20 : 0) + (badgesArr.length * 15) + stCheers;
+                rankedList.push({
+                    id: st.id,
+                    name: st.name,
+                    score,
+                    badgesCount: badgesArr.length,
+                    cheersCount: stCheers,
+                    hasRecording: st.hasRecording
+                });
+            }
+
+            document.getElementById('stat-recorded').textContent = recordedCount;
+            document.getElementById('stat-cheers').textContent = totalCheers;
+            document.getElementById('stat-badges').textContent = totalBadges;
+
+            const pct = Math.round((recordedCount / TOTAL_STUDENTS) * 100);
+            document.getElementById('class-progress-text').textContent = `${recordedCount} من ${TOTAL_STUDENTS} بطلاً (${pct}%)`;
+            document.getElementById('class-progress-bar').style.width = `${Math.max(2, pct)}%`;
+            document.getElementById('class-progress-bar').textContent = pct >= 8 ? `${pct}%` : '';
+
+            const tickerEl = document.getElementById('live-achievements-ticker');
+            if (tickerItems.length > 0) {
+                tickerEl.textContent = tickerItems.join('   ✦   ');
+            } else {
+                tickerEl.textContent = "🎉 أهلاً بكم في مبادرة حكاية بصوتي! اختر بطاقتك من بين أبطال الصف الـ 89 وسجّل حكايتك الآن...";
+            }
+
+            rankedList.sort((a, b) => b.score - a.score || a.id - b.id);
+            const top3 = rankedList.slice(0, 3);
+            const medals = ['🥇', '🥈', '🥉'];
+            const podiumEl = document.getElementById('top-knights-podium');
+
+            podiumEl.innerHTML = top3.map((item, idx) => `
+                <div onclick="openStudentModal(${item.id})" class="cursor-pointer bg-gradient-to-b ${idx === 0 ? 'from-amber-50 to-white border-amber-300' : 'from-sky-50 to-white border-sky-200'} border-2 rounded-2xl p-3.5 flex items-center gap-3 hover:shadow-md transition">
+                    <div class="text-3xl shrink-0">${medals[idx]}</div>
+                    <div class="min-w-0 flex-grow">
+                        <div class="font-black text-blue-950 text-sm truncate">${item.name}</div>
+                        <div class="text-[11px] font-bold text-slate-500 flex flex-wrap gap-2 mt-0.5">
+                            <span>🏅 ${item.badgesCount} وسام</span>
+                            <span>👏 ${item.cheersCount} تشجيع</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.toggleLeaderboardPanel = function() {
+            const body = document.getElementById('leaderboard-panel-body');
+            body.classList.toggle('hidden');
+        };
+
+        // ==================== الفلترة والبحث وعرض بطاقات الطلاب الـ 89 ====================
+        window.setFilter = function(filter) {
+            currentFilter = filter;
+            ['all', 'recorded', 'pending'].forEach(f => {
+                const btn = document.getElementById(`filter-${f}`);
+                if (f === filter) {
+                    btn.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm bg-blue-600 text-white shadow transition";
+                } else {
+                    btn.className = "px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition";
+                }
+            });
+            renderStudentsGrid();
+        };
+
+        window.setRange = function(range) {
+            currentRange = range;
+            ['all', '1-30', '31-60', '61-89'].forEach(r => {
+                const btn = document.getElementById(`range-${r}`);
+                if (r === range) {
+                    btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-black bg-blue-800 text-white shadow-sm transition";
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-50 text-blue-800 hover:bg-sky-100 border border-sky-200 transition";
+                }
+            });
+            renderStudentsGrid();
+        };
+
+        function renderStudentsGrid() {
+            const grid = document.getElementById('students-grid');
+            const query = (document.getElementById('student-search-input').value || '').trim().toLowerCase();
+            let html = '';
+
+            for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+                const st = studentsData[i];
+
+                if (currentRange === '1-30' && (i < 1 || i > 30)) continue;
+                if (currentRange === '31-60' && (i < 31 || i > 60)) continue;
+                if (currentRange === '61-89' && (i < 61 || i > 89)) continue;
+
+                if (currentFilter === 'recorded' && !st.hasRecording) continue;
+                if (currentFilter === 'pending' && st.hasRecording) continue;
+
+                if (query && !st.name.toLowerCase().includes(query) && String(st.id) !== query) continue;
+
+                const c = st.cheers || { clap: 0, mic: 0, star: 0, heart: 0 };
+                const totalCheers = (c.clap || 0) + (c.mic || 0) + (c.star || 0) + (c.heart || 0);
+                const badgesArr = (st.teacherBadges && st.teacherBadges.length > 0)
+                    ? st.teacherBadges
+                    : (st.teacherBadge ? [st.teacherBadge] : []);
+
+                html += `
+                    <div onclick="openStudentModal(${st.id})" class="group cursor-pointer bg-white rounded-3xl p-4 shadow-sm hover:shadow-xl border-2 ${st.hasRecording ? 'border-emerald-300 bg-gradient-to-b from-white to-emerald-50/30' : 'border-sky-200 hover:border-blue-400'} transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="w-9 h-9 rounded-2xl ${st.hasRecording ? 'bg-emerald-600 text-white' : 'bg-blue-100 text-blue-800'} font-black text-sm flex items-center justify-center shadow-sm">
+                                    ${st.id}
+                                </span>
+                                ${st.hasRecording
+                                    ? `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-black px-2.5 py-1 rounded-full flex items-center gap-1">🎧 استمع الآن</span>`
+                                    : `<span class="bg-sky-100 text-blue-700 text-[11px] font-bold px-2.5 py-1 rounded-full">🎙️ سجّل صوتك</span>`
+                                }
+                            </div>
+
+                            <h3 class="font-black text-blue-950 text-base sm:text-lg group-hover:text-blue-700 transition line-clamp-1">${st.name}</h3>
+                            <p class="text-xs font-semibold text-slate-500 mt-1 line-clamp-1">
+                                ${st.hasRecording ? `📖 ${st.storyTitle}` : 'اضغط لتسجيل حكايتك بصوتك'}
+                            </p>
+
+                            ${badgesArr.length > 0 ? `
+                                <div class="mt-2.5 flex flex-wrap gap-1">
+                                    ${badgesArr.map(b => `<span class="bg-amber-100 text-amber-950 border border-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded-lg">${formatBadgeIcon(b)}</span>`).join('')}
+                                </div>
+                            ` : ''}
+
+                            ${st.teacherComment ? `
+                                <div class="mt-2 text-[11px] font-bold text-blue-800 bg-blue-50 border border-blue-100 p-2 rounded-xl line-clamp-2">
+                                    💌 "${st.teacherComment}"
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="mt-3 pt-2.5 border-t border-sky-100 flex items-center justify-between text-xs font-bold text-slate-500">
+                            <span>👏 ${totalCheers} تشجيع</span>
+                            <span class="text-blue-600 group-hover:translate-x-[-3px] transition-transform">فتح الملف ←</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html || `<div class="col-span-full text-center py-12 bg-white rounded-3xl border-2 border-dashed border-sky-200 font-bold text-slate-500">لا توجد نتائج مطابقة للبحث الحالي 🔍</div>`;
+        }
+
+        // ==================== نافذة الطالب والاستماع والتشجيع ====================
+        window.openStudentModal = function(studentId) {
+            activeStudentId = studentId;
+            resetRecorderUI();
+            refreshActiveStudentModal();
+
+            const modal = document.getElementById('student-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        function refreshActiveStudentModal() {
+            if (!activeStudentId) return;
+            const st = studentsData[activeStudentId];
+            document.getElementById('modal-student-number').textContent = st.id;
+            document.getElementById('modal-student-name').textContent = st.name;
+
+            const existingSection = document.getElementById('existing-recording-section');
+            const recorderWrapper = document.getElementById('recorder-wrapper');
+
+            if (st.hasRecording && st.audioData) {
+                existingSection.classList.remove('hidden');
+                recorderWrapper.classList.add('hidden');
+                document.getElementById('display-story-title').textContent = st.storyTitle || "حكاية بصوتي";
+
+                const player = document.getElementById('existing-audio-player');
+                if (player.src !== st.audioData) {
+                    player.src = st.audioData;
+                }
+
+                const c = st.cheers || { clap: 0, mic: 0, star: 0, heart: 0 };
+                document.getElementById('cheer-count-clap').textContent = c.clap || 0;
+                document.getElementById('cheer-count-mic').textContent = c.mic || 0;
+                document.getElementById('cheer-count-star').textContent = c.star || 0;
+                document.getElementById('cheer-count-heart').textContent = c.heart || 0;
+
+                const feedbackBox = document.getElementById('teacher-feedback-box');
+                const badgesListEl = document.getElementById('display-teacher-badges-list');
+                const badgesArr = (st.teacherBadges && st.teacherBadges.length > 0)
+                    ? st.teacherBadges
+                    : (st.teacherBadge ? [st.teacherBadge] : []);
+
+                if (st.teacherComment || badgesArr.length > 0) {
+                    feedbackBox.classList.remove('hidden');
+                    badgesListEl.innerHTML = badgesArr.map(b =>
+                        `<span class="bg-amber-300 text-slate-950 px-3 py-1 rounded-full text-xs font-black shadow-sm">${formatBadgeIcon(b)}</span>`
+                    ).join('');
+                    document.getElementById('display-teacher-comment').textContent = st.teacherComment || "ما شاء الله! قراءة رائعة وصوت مبدع، فخورة بك جداً يا بطل 🌟";
+                } else {
+                    feedbackBox.classList.add('hidden');
+                }
+
+                const wallEl = document.getElementById('student-stickers-wall');
+                const stickers = st.stickers || [];
+                wallEl.innerHTML = stickers.map(s =>
+                    `<span class="bg-white border border-sky-200 text-blue-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">${s}</span>`
+                ).join('');
+            } else {
+                existingSection.classList.add('hidden');
+                recorderWrapper.classList.remove('hidden');
+                setStoryMode('mandatory');
+            }
+        }
+
+        window.closeStudentModal = function() {
+            stopRecording();
+            const player = document.getElementById('existing-audio-player');
+            if (player) player.pause();
+            const modal = document.getElementById('student-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            activeStudentId = null;
+        };
+
+        window.toggleRecorderBox = function() {
+            const recorderWrapper = document.getElementById('recorder-wrapper');
+            recorderWrapper.classList.toggle('hidden');
+            if (!recorderWrapper.classList.contains('hidden')) {
+                setStoryMode('mandatory');
+            }
+        };
+
+        // التبديل بين القصة الإلزامية والقصص المقترحة / العنوان الخاص
+        window.setStoryMode = function(mode) {
+            currentStoryMode = mode;
+            const btnMandatory = document.getElementById('mode-mandatory-btn');
+            const btnExtra = document.getElementById('mode-extra-btn');
+            const extraBox = document.getElementById('extra-story-selector-box');
+            const titleInput = document.getElementById('story-title-input');
+            const scriptBox = document.getElementById('story-script-box');
+            const scriptText = document.getElementById('story-script-text');
+
+            if (mode === 'mandatory') {
+                btnMandatory.className = "flex-1 py-2 px-3 rounded-lg font-extrabold text-xs sm:text-sm bg-blue-600 text-white shadow-sm transition";
+                btnExtra.className = "flex-1 py-2 px-3 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-sky-50 transition";
+                extraBox.classList.add('hidden');
+
+                const info = getCurrentMandatoryStoryInfo();
+                titleInput.value = info.story.title;
+                titleInput.readOnly = true;
+                scriptText.style.fontSize = `${scriptFontSize}px`;
+                scriptText.innerHTML = buildInteractiveKaraokeHTML(info.story.text);
+                scriptBox.classList.remove('hidden');
+            } else {
+                btnExtra.className = "flex-1 py-2 px-3 rounded-lg font-extrabold text-xs sm:text-sm bg-blue-600 text-white shadow-sm transition";
+                btnMandatory.className = "flex-1 py-2 px-3 rounded-lg font-bold text-xs sm:text-sm text-slate-600 hover:bg-sky-50 transition";
+                extraBox.classList.remove('hidden');
+
+                titleInput.readOnly = false;
+                titleInput.value = "";
+                scriptBox.classList.add('hidden');
+            }
+        };
+
+        window.handleStorySelect = function() {
+            const val = document.getElementById('preset-stories-select').value;
+            const titleInput = document.getElementById('story-title-input');
+            const scriptBox = document.getElementById('story-script-box');
+            const scriptText = document.getElementById('story-script-text');
+
+            if (val === 'custom' || val === '') {
+                titleInput.value = '';
+                titleInput.readOnly = false;
+                titleInput.placeholder = "اكتب عنوان حكايتك الخاصة هنا...";
+                scriptBox.classList.add('hidden');
+            } else {
+                const idx = parseInt(val, 10);
+                const st = PRESET_STORIES[idx];
+                if (st) {
+                    titleInput.value = st.title;
+                    scriptText.style.fontSize = `${scriptFontSize}px`;
+                    scriptText.innerHTML = buildInteractiveKaraokeHTML(st.text);
+                    scriptBox.classList.remove('hidden');
+                }
+            }
+        };
+
+        // ==================== التفاعل بالصوت والرموز المتطايرة ====================
+        window.sendCheer = function(type, emoji, event) {
+            if (!activeStudentId) return;
+            spawnFloatingEmoji(emoji, event);
+            playCheerSound('pop');
+
+            const st = studentsData[activeStudentId];
+            const cheers = { clap: 0, mic: 0, star: 0, heart: 0, ...(st.cheers || {}) };
+            cheers[type] = (cheers[type] || 0) + 1;
+            st.cheers = cheers;
+
+            saveStudentsToStorage();
+            refreshActiveStudentModal();
+            updateStatsAndLeaderboard();
+            renderStudentsGrid();
+        };
+
+        window.addQuickStickerNote = function(noteText) {
+            if (!activeStudentId) return;
+            const st = studentsData[activeStudentId];
+            const stickers = Array.isArray(st.stickers) ? [...st.stickers] : [];
+            if (!stickers.includes(noteText)) {
+                stickers.push(noteText);
+                st.stickers = stickers;
+                playCheerSound('success');
+                spawnFloatingEmoji('🌟');
+                saveStudentsToStorage();
+                refreshActiveStudentModal();
+                showToast("💌 تم إرسال بطاقة التشجيع للبطل!");
+            } else {
+                showToast("هذه البطاقة مضافة مسبقاً للبطل 😊");
+            }
+        };
+
+        function spawnFloatingEmoji(emoji, event) {
+            const el = document.createElement('div');
+            el.className = 'floating-emoji';
+            el.textContent = emoji;
+            const x = event && event.clientX ? event.clientX : (window.innerWidth / 2);
+            const y = event && event.clientY ? event.clientY : (window.innerHeight / 2);
+            el.style.left = `${x - 15}px`;
+            el.style.top = `${y - 15}px`;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1600);
+        }
+
+        function triggerCelebration() {
+            const colors = ['#2563eb', '#0284c7', '#f59e0b', '#10b981', '#eab308'];
+            for (let i = 0; i < 45; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDelay = `${Math.random() * 0.6}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3500);
+            }
+        }
+
+        function playCheerSound(mode) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (mode === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.14);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                    osc.frequency.setValueAtTime(1046.5, ctx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.55);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.56);
+                }
+            } catch (e) {}
+        }
+
+        // ==================== استوديو التسجيل الصوتي (حد أقصى دقيقتين 120 ثانية) ====================
+        window.startRecordingWithCountdown = function() {
+            const title = document.getElementById('story-title-input').value.trim();
+            if (!title) {
+                showToast("⚠️ يرجى اختيار القصة أو كتابة عنوان حكايتك أولاً!");
+                return;
+            }
+
+            const overlay = document.getElementById('countdown-overlay');
+            const numEl = document.getElementById('countdown-number');
+            overlay.classList.remove('hidden');
+            let count = 3;
+            numEl.textContent = count;
+            playCheerSound('pop');
+
+            const cdTimer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    numEl.textContent = count;
+                    playCheerSound('pop');
+                } else {
+                    clearInterval(cdTimer);
+                    overlay.classList.add('hidden');
+                    beginActualMicRecording();
+                }
+            }, 700);
+        };
+
+        async function beginActualMicRecording() {
+            try {
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(micStream);
+                audioChunks = [];
+                recordingSeconds = 0;
+                isPaused = false;
+
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioCtx.createMediaStreamSource(micStream);
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 32;
+                source.connect(analyser);
+                animateMicVisualizer();
+
+                mediaRecorder.ondataavailable = (e) => {
+                    if (e.data.size > 0) audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        recordedBlobBase64 = reader.result;
+                        const previewPlayer = document.getElementById('preview-audio-player');
+                        previewPlayer.src = recordedBlobBase64;
+                        document.getElementById('preview-box').classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                mediaRecorder.start();
+
+                document.getElementById('btn-start-record').classList.add('hidden');
+                document.getElementById('btn-pause-record').classList.remove('hidden');
+                document.getElementById('btn-stop-record').classList.remove('hidden');
+                document.getElementById('recorder-status-text').textContent = "🔴 جاري التسجيل الآن... اقرأ بصوت واضح وواثق!";
+
+                recordingInterval = setInterval(() => {
+                    if (!isPaused) {
+                        recordingSeconds++;
+                        updateTimerDisplay();
+                        if (recordingSeconds >= 120) {
+                            stopRecording();
+                        }
+                    }
+                }, 1000);
+
+            } catch (err) {
+                showToast("⚠️ تعذر الوصول للميكروفون، يمكنك استخدام زر (تجربة محاكاة صوتية)!");
+            }
+        }
+
+        function animateMicVisualizer() {
+            if (!analyser) return;
+            const dataArray = new Uint8Array(analyser.frequencyBinCount);
+            const bars = document.querySelectorAll('.vis-bar');
+
+            function update() {
+                if (!analyser) return;
+                analyser.getByteFrequencyData(dataArray);
+                bars.forEach((bar, idx) => {
+                    const val = dataArray[idx % dataArray.length] || 20;
+                    const heightPx = Math.max(10, Math.min(48, (val / 255) * 52));
+                    bar.style.height = `${heightPx}px`;
+                });
+                visualizerRaf = requestAnimationFrame(update);
+            }
+            update();
+        }
+
+        window.togglePauseRecording = function() {
+            if (!mediaRecorder) return;
+            const btn = document.getElementById('btn-pause-record');
+            if (!isPaused) {
+                mediaRecorder.pause();
+                isPaused = true;
+                btn.textContent = "▶️ استكمال";
+                document.getElementById('recorder-status-text').textContent = "⏸️ التسجيل متوقف مؤقتاً...";
+            } else {
+                mediaRecorder.resume();
+                isPaused = false;
+                btn.textContent = "⏸️ إيقاف مؤقت";
+                document.getElementById('recorder-status-text').textContent = "🔴 جاري التسجيل الآن...";
+            }
+        };
+
+        window.stopRecording = function() {
+            if (recordingInterval) {
+                clearInterval(recordingInterval);
+                recordingInterval = null;
+            }
+            if (visualizerRaf) {
+                cancelAnimationFrame(visualizerRaf);
+                visualizerRaf = null;
+            }
+            analyser = null;
+
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(t => t.stop());
+                micStream = null;
+            }
+
+            document.getElementById('btn-start-record').classList.remove('hidden');
+            document.getElementById('btn-pause-record').classList.add('hidden');
+            document.getElementById('btn-stop-record').classList.add('hidden');
+            document.getElementById('recorder-status-text').textContent = "✅ اكتمل التسجيل! استمع إليه ثم اضغط إرسال.";
+        };
+
+        window.simulateRecording = function() {
+            const title = document.getElementById('story-title-input').value.trim();
+            if (!title) {
+                showToast("⚠️ اختر القصة أو اكتب عنوان حكايتك أولاً قبل المحاكاة!");
+                return;
+            }
+            const sampleRate = 8000;
+            const duration = 2;
+            const numSamples = sampleRate * duration;
+            const buffer = new ArrayBuffer(44 + numSamples);
+            const view = new DataView(buffer);
+            const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + numSamples, true);
+            writeStr(8, 'WAVEfmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate, true);
+            view.setUint16(32, 1, true);
+            view.setUint16(34, 8, true);
+            writeStr(36, 'data');
+            view.setUint32(40, numSamples, true);
+            for (let i = 0; i < numSamples; i++) {
+                const freq = 330 + Math.sin(i / 400) * 110;
+                view.setUint8(44 + i, 128 + Math.round(50 * Math.sin((2 * Math.PI * freq * i) / sampleRate)));
+            }
+            const blob = new Blob([buffer], { type: 'audio/wav' });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                recordedBlobBase64 = reader.result;
+                document.getElementById('preview-audio-player').src = recordedBlobBase64;
+                document.getElementById('preview-box').classList.remove('hidden');
+                document.getElementById('recorder-status-text').textContent = "✨ تم تجهيز تسجيل المحاكاة الصوتية بنجاح!";
+            };
+            reader.readAsDataURL(blob);
+        };
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(recordingSeconds / 60)).padStart(2, '0');
+            const secs = String(recordingSeconds % 60).padStart(2, '0');
+            document.getElementById('recording-timer').textContent = `${mins}:${secs} / 02:00`;
+        }
+
+        function resetRecorderUI() {
+            recordedBlobBase64 = "";
+            recordingSeconds = 0;
+            updateTimerDisplay();
+            document.getElementById('preview-box').classList.add('hidden');
+            document.getElementById('recorder-status-text').textContent = 'اضغط على زر "بدء التسجيل" عندما تكون مستعداً';
+            document.getElementById('preset-stories-select').value = "";
+            setStoryMode('mandatory');
+        }
+
+        window.submitRecording = function() {
+            if (!activeStudentId || !recordedBlobBase64) return;
+            const storyTitle = document.getElementById('story-title-input').value.trim() || "حكاية بصوتي";
+
+            const st = studentsData[activeStudentId];
+            st.hasRecording = true;
+            st.storyTitle = storyTitle;
+            st.audioData = recordedBlobBase64;
+
+            saveStudentsToStorage();
+            playCheerSound('success');
+            triggerCelebration();
+            showToast("🎉 أحسنت يا بطل! تم نشر حكايتك للجميع بنجاح!");
+            refreshActiveStudentModal();
+            updateStatsAndLeaderboard();
+            renderStudentsGrid();
+        };
+
+        // ==================== التنقل ولوحة المعلمة ====================
+        window.switchMainView = function(view) {
+            const studentsSec = document.getElementById('view-students');
+            const teacherSec = document.getElementById('view-teacher');
+            const btnSt = document.getElementById('nav-students-btn');
+            const btnTe = document.getElementById('nav-teacher-btn');
+
+            if (view === 'students') {
+                studentsSec.classList.remove('hidden');
+                teacherSec.classList.add('hidden');
+                btnSt.className = "px-5 py-2.5 rounded-2xl font-black text-sm bg-white text-blue-800 shadow-lg hover:bg-sky-50 transition flex items-center gap-2";
+                btnTe.className = "px-5 py-2.5 rounded-2xl font-black text-sm bg-blue-950/70 hover:bg-blue-950 text-amber-300 border border-amber-300/40 shadow-lg transition flex items-center gap-2";
+            } else {
+                studentsSec.classList.add('hidden');
+                teacherSec.classList.remove('hidden');
+                btnTe.className = "px-5 py-2.5 rounded-2xl font-black text-sm bg-amber-400 text-blue-950 shadow-lg transition flex items-center gap-2";
+                btnSt.className = "px-5 py-2.5 rounded-2xl font-black text-sm bg-white/20 hover:bg-white/30 text-white shadow transition flex items-center gap-2";
+            }
+        };
+
+        window.verifyTeacherPin = function() {
+            const pin = document.getElementById('teacher-pin-input').value.trim();
+            if (pin === String(appSettings.teacherPin || '1234')) {
+                teacherLoggedIn = true;
+                document.getElementById('teacher-login-box').classList.add('hidden');
+                document.getElementById('teacher-dashboard').classList.remove('hidden');
+                renderTeacherTable();
+                showToast("👩‍🏫 أهلاً بكِ في لوحة تحكم المعلمة!");
+            } else {
+                showToast("❌ الرمز السري غير صحيح!");
+            }
+        };
+
+        window.logoutTeacher = function() {
+            teacherLoggedIn = false;
+            document.getElementById('teacher-pin-input').value = '';
+            document.getElementById('teacher-login-box').classList.remove('hidden');
+            document.getElementById('teacher-dashboard').classList.add('hidden');
+        };
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById('teacher-table-body');
+            const query = (document.getElementById('teacher-search-input').value || '').trim().toLowerCase();
+            let rows = '';
+
+            for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+                const st = studentsData[i];
+                if (query && !st.name.toLowerCase().includes(query) && String(st.id) !== query) continue;
+
+                const c = st.cheers || { clap: 0, mic: 0, star: 0, heart: 0 };
+                const totalCheers = (c.clap || 0) + (c.mic || 0) + (c.star || 0) + (c.heart || 0);
+                const badgesArr = (st.teacherBadges && st.teacherBadges.length > 0)
+                    ? st.teacherBadges
+                    : (st.teacherBadge ? [st.teacherBadge] : []);
+
+                rows += `
+                    <tr class="hover:bg-sky-50/70 transition">
+                        <td class="py-3 px-4 font-black text-blue-900">${st.id}</td>
+                        <td class="py-3 px-4">
+                            <input type="text" value="${st.name}" onchange="updateSingleStudentName(${st.id}, this.value)" 
+                                class="px-2.5 py-1.5 bg-white border border-sky-200 rounded-lg font-bold text-slate-800 focus:border-blue-600 focus:outline-none w-44">
+                        </td>
+                        <td class="py-3 px-4">
+                            ${st.hasRecording ? `
+                                <div class="space-y-1">
+                                    <div class="font-extrabold text-blue-900 text-xs">📖 ${st.storyTitle}</div>
+                                    <audio src="${st.audioData}" controls class="h-8 w-44"></audio>
+                                </div>
+                            ` : `<span class="text-xs text-slate-400 font-semibold">لم يسجل بعد</span>`}
+                        </td>
+                        <td class="py-3 px-4">
+                            ${badgesArr.length > 0 ? `
+                                <div class="flex flex-wrap gap-1 mb-1">
+                                    ${badgesArr.map(b => `<span class="inline-block bg-amber-100 text-amber-900 px-2 py-0.5 rounded-lg text-[11px] font-extrabold">${formatBadgeIcon(b)}</span>`).join('')}
+                                </div>
+                            ` : '<span class="text-xs text-slate-400">بدون وسام</span>'}
+                            ${st.teacherComment ? `<div class="text-[11px] text-blue-700 font-semibold line-clamp-1">💬 "${st.teacherComment}"</div>` : ''}
+                            ${st.approved ? '<div class="text-xs text-emerald-600 font-extrabold mt-0.5">✅ معتمد</div>' : ''}
+                        </td>
+                        <td class="py-3 px-4 font-bold text-xs text-slate-600">👏 ${totalCheers}</td>
+                        <td class="py-3 px-4">
+                            <div class="flex flex-wrap items-center justify-center gap-1.5">
+                                <button onclick="openTeacherEvalModal(${st.id})" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-blue-950 font-black rounded-xl text-xs shadow-sm">
+                                    🏅 تعزيز وأوسمة
+                                </button>
+                                <button onclick="printStudentCertificate(${st.id})" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-sm">
+                                    📜 شهادة
+                                </button>
+                                ${st.hasRecording ? `
+                                    <button onclick="deleteStudentRecording(${st.id})" class="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold rounded-xl text-xs">
+                                        🗑️
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+
+            tbody.innerHTML = rows;
+        }
+
+        window.updateSingleStudentName = function(id, newName) {
+            const clean = newName.trim();
+            if (!clean) return;
+            studentsData[id].name = clean;
+            saveStudentsToStorage();
+            renderStudentsGrid();
+            updateStatsAndLeaderboard();
+            showToast("✅ تم تحديث اسم الطالب!");
+        };
+
+        window.deleteStudentRecording = function(id) {
+            studentsData[id].hasRecording = false;
+            studentsData[id].storyTitle = "";
+            studentsData[id].audioData = "";
+            studentsData[id].approved = false;
+            saveStudentsToStorage();
+            renderAll();
+            showToast("🗑️ تم حذف التسجيل لتمكين الطالب من الإعادة.");
+        };
+
+        // ==================== إدارة القصص الإلزامية (كل 3 أيام) ====================
+        window.openStoriesManagerModal = function() {
+            const info = getCurrentMandatoryStoryInfo();
+            document.getElementById('manager-current-story').textContent = `المرحلة (${info.stageNumber}): ${info.story.title}`;
+
+            const listEl = document.getElementById('mandatory-stories-list');
+            listEl.innerHTML = PRESET_STORIES.map((st, idx) => `
+                <div class="p-3 rounded-xl border ${idx === info.index ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-white'} flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-extrabold text-sm text-slate-800">${idx + 1}. ${st.title}</div>
+                        <div class="text-xs text-slate-500 line-clamp-1">${st.text}</div>
+                    </div>
+                    ${idx === info.index
+                        ? '<span class="px-2.5 py-1 bg-indigo-600 text-white text-xs font-black rounded-lg shrink-0">نشطة الآن</span>'
+                        : `<button onclick="selectSpecificMandatoryStory(${idx})" class="px-3 py-1.5 bg-slate-100 hover:bg-indigo-100 text-indigo-700 font-bold rounded-lg text-xs shrink-0">تفعيل</button>`}
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('stories-manager-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeStoriesManagerModal = function() {
+            const modal = document.getElementById('stories-manager-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.advanceMandatoryStoryManually = function() {
+            appSettings.manualStoryOffset = (appSettings.manualStoryOffset || 0) + 1;
+            appSettings.cycleStartDate = Date.now();
+            saveSettingsToStorage();
+            openStoriesManagerModal();
+            updateMandatoryStoryBanner();
+            showToast("✅ تم فتح القصة الإلزامية الجديدة لجميع الطلاب الـ 89!");
+        };
+
+        window.selectSpecificMandatoryStory = function(targetIdx) {
+            appSettings.cycleStartDate = Date.now();
+            appSettings.manualStoryOffset = targetIdx;
+            saveSettingsToStorage();
+            openStoriesManagerModal();
+            updateMandatoryStoryBanner();
+            showToast("✅ تم تفعيل القصة المختارة كقصة إلزامية لمدة 3 أيام!");
+        };
+
+        window.resetMandatoryCycleTimer = function() {
+            const currentIdx = getCurrentMandatoryStoryInfo().index;
+            appSettings.cycleStartDate = Date.now();
+            appSettings.manualStoryOffset = currentIdx;
+            saveSettingsToStorage();
+            updateMandatoryStoryBanner();
+            showToast("🔄 تم إعادة ضبط عداد الـ 3 أيام للقصة الحالية!");
+        };
+
+        window.addCustomStoryToList = function() {
+            const t = document.getElementById('new-story-title-input').value.trim();
+            const txt = document.getElementById('new-story-text-input').value.trim();
+            if (!t || !txt) {
+                showToast("⚠️ يرجى كتابة عنوان القصة ونصها!");
+                return;
+            }
+            PRESET_STORIES.push({ title: t, text: txt });
+            document.getElementById('new-story-title-input').value = '';
+            document.getElementById('new-story-text-input').value = '';
+            saveSettingsToStorage();
+            openStoriesManagerModal();
+            showToast("✅ تمت إضافة القصة الجديدة لقائمة المبادرة!");
+        };
+
+        // ==================== نافذة تقييم المعلمة ومنح الأوسمة وعبارة التعزيز ====================
+        window.openTeacherEvalModal = function(studentId) {
+            evalTargetId = studentId;
+            const st = studentsData[studentId];
+            document.getElementById('eval-student-title').textContent = `الطالب (${st.id}): ${st.name}`;
+
+            const existingBadges = ((st.teacherBadges && st.teacherBadges.length > 0)
+                ? st.teacherBadges
+                : (st.teacherBadge ? [st.teacherBadge] : [])).map(formatBadgeIcon);
+
+            document.querySelectorAll('.eval-badge-checkbox').forEach(cb => {
+                cb.checked = existingBadges.includes(cb.value);
+            });
+
+            document.getElementById('eval-comment-input').value = st.teacherComment || "ما شاء الله! قراءتك الواثقة وصوتك الجميل جعلا الحكاية تنبض بالحياة، فخورة بك جداً يا بطل 🌟";
+            document.getElementById('eval-approved-checkbox').checked = st.approved !== false;
+
+            const modal = document.getElementById('teacher-eval-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.insertQuickPraise = function(text) {
+            const area = document.getElementById('eval-comment-input');
+            area.value = text;
+            area.focus();
+        };
+
+        window.closeTeacherEvalModal = function() {
+            const modal = document.getElementById('teacher-eval-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            evalTargetId = null;
+        };
+
+        window.saveTeacherEvaluation = function() {
+            if (!evalTargetId) return;
+            const selectedBadges = [];
+            document.querySelectorAll('.eval-badge-checkbox:checked').forEach(cb => {
+                selectedBadges.push(cb.value);
+            });
+
+            const comment = document.getElementById('eval-comment-input').value.trim();
+            const approved = document.getElementById('eval-approved-checkbox').checked;
+
+            const st = studentsData[evalTargetId];
+            st.teacherBadges = selectedBadges;
+            st.teacherBadge = selectedBadges.join(' • ');
+            st.teacherComment = comment;
+            st.approved = approved;
+
+            saveStudentsToStorage();
+            playCheerSound('success');
+            triggerCelebration();
+            showToast("🌟 تم حفظ عبارة التعزيز والأوسمة للطالب بنجاح!");
+            closeTeacherEvalModal();
+            renderAll();
+        };
+
+        // ==================== إدارة الأسماء والإعدادات والشهادة ====================
+        window.openBulkNamesModal = function() {
+            const lines = [];
+            for (let i = 1; i <= TOTAL_STUDENTS; i++) {
+                lines.push(studentsData[i].name);
+            }
+            document.getElementById('bulk-names-textarea').value = lines.join('\n');
+            const modal = document.getElementById('bulk-names-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeBulkNamesModal = function() {
+            const modal = document.getElementById('bulk-names-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.copyNamesListToClipboard = function() {
+            const textarea = document.getElementById('bulk-names-textarea');
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("📋 تم نسخ قائمة الـ 89 اسماً بنجاح!");
+            } catch (e) {
+                showToast("⚠️ تعذر النسخ التلقائي، يمكنك النسخ يدوياً.");
+            }
+        };
+
+        window.saveBulkNames = function() {
+            const raw = document.getElementById('bulk-names-textarea').value.split('\n').map(s => s.trim()).filter(Boolean);
+            for (let i = 0; i < Math.min(TOTAL_STUDENTS, raw.length); i++) {
+                studentsData[i + 1].name = raw[i];
+            }
+            saveStudentsToStorage();
+            closeBulkNamesModal();
+            renderAll();
+            showToast("✅ تم تحديث قائمة الأسماء بنجاح!");
+        };
+
+        window.openSettingsModal = function() {
+            document.getElementById('setting-school-name').value = appSettings.schoolName || '';
+            document.getElementById('setting-teacher-name').value = appSettings.teacherName || '';
+            document.getElementById('setting-principal-name').value = appSettings.principalName || '';
+            document.getElementById('setting-teacher-pin').value = appSettings.teacherPin || '1234';
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeSettingsModal = function() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.saveAppSettings = function() {
+            appSettings.schoolName = document.getElementById('setting-school-name').value.trim() || "مدرسة الإبداع للطفولة المبكرة";
+            appSettings.teacherName = document.getElementById('setting-teacher-name').value.trim() || "بدرية حكمي";
+            appSettings.principalName = document.getElementById('setting-principal-name').value.trim() || "غادة أبو راسين";
+            appSettings.teacherPin = document.getElementById('setting-teacher-pin').value.trim() || '1234';
+            saveSettingsToStorage();
+            closeSettingsModal();
+            applyHeaderAndFooterCredits();
+            showToast("💾 تم حفظ إعدادات المدرسة والشهادة!");
+        };
+
+        window.printStudentCertificate = function(id) {
+            const st = studentsData[id];
+            document.getElementById('cert-school-name').textContent = appSettings.schoolName;
+            document.getElementById('cert-teacher-name').textContent = appSettings.teacherName;
+            document.getElementById('cert-student-name').textContent = st.name;
+            document.getElementById('cert-story-title').textContent = `"${st.storyTitle || getCurrentMandatoryStoryInfo().story.title}"`;
+
+            const badgesArr = (st.teacherBadges && st.teacherBadges.length > 0)
+                ? st.teacherBadges
+                : (st.teacherBadge ? [st.teacherBadge] : ['👏 وسام القارئ الواثق']);
+
+            document.getElementById('cert-badges-box').innerHTML = badgesArr.map(b =>
+                `<span class="bg-amber-200 text-blue-950 px-4 py-1 rounded-full text-sm font-black border border-amber-400">${formatBadgeIcon(b)}</span>`
+            ).join('');
+
+            document.getElementById('cert-teacher-comment').textContent = st.teacherComment || "نبارك لك هذا التميز والإبداع في القراءة والإلقاء، ونتمنى لك دوام التألق والنجاح!";
+            window.print();
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-text').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3200);
+        }
+
+        // تشغيل التطبيق فوراً عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            initDefaultState();
+            renderAll();
+            setInterval(updateMandatoryStoryBanner, 1000);
+        });
+    </script>
+</body>
+</html>
